@@ -1,35 +1,41 @@
 /*
-  The Loft Family Salon – site settings
-  Edit only this file to change numbers, address, hours or prices.
+  The Loft Family Salon – connection settings.
+  Everything else (WhatsApp number, hours, prices, offer banner) is edited
+  in the admin panel: open admin.html on the live site and sign in.
 */
-window.SALON = {
-  name: "The Loft",
-  fullName: "The Loft Family Salon",
-  tagline: "Look good, feel confident",
+window.LOFT_CONFIG = {
+  supabaseUrl: "https://qlfujhgdscwgwzqldpyf.supabase.co",
+  supabaseKey: "sb_publishable_CRLe_wRuBOIHMTeuFtbrhw_s0XBpr0E",
 
-  // Digits only, with country code. Example: "919876543210"
-  phone: "",
-  whatsapp: "",
-
-  // Shown in "Visit us". mapQuery is what you'd type into Google Maps.
-  address: "",
-  mapQuery: "",
-
-  // Opening hours (24-hour clock) used for booking slots
-  hours: { open: "09:00", close: "21:00" },
-  closedDays: [],        // 0 = Sunday, 1 = Monday ... 6 = Saturday
-  slotMinutes: 30,       // gap between booking slots
-  leadMinutes: 30,       // earliest bookable slot from "now"
-  daysAhead: 14,         // how many days customers can book ahead
-
-  // Men's offer price list (from the flyer)
-  services: [
-    { id: "haircut",  name: "Hair cut",       min: 150, duration: 30 },
-    { id: "beard",    name: "Beard trim",     min: 80, max: 100, duration: 15 },
-    { id: "facial",   name: "Facial",         min: 500, duration: 45 },
-    { id: "detan",    name: "De-tan",         min: 500, duration: 30 },
-    { id: "cleanup",  name: "Face clean-up",  min: 300, duration: 30 },
-    { id: "head",     name: "Head massage",   min: 200, duration: 15, note: "15 min" },
-    { id: "body",     name: "Body massage",   min: 350, duration: 15, note: "15 min" }
-  ]
+  // Used only if the database can't be reached, so the page never shows empty
+  fallback: {
+    settings: {
+      salon_name: "The Loft",
+      full_name: "The Loft Family Salon",
+      tagline: "Look good, feel confident",
+      whatsapp: "", phone: "",
+      address: "Guru Teg Bahadur Rd, Ward No. 1, Boro Bazar, Dhubri, Assam 783301",
+      map_link: "https://maps.app.goo.gl/PBX3hreC46bqreXa9",
+      map_query: "The Loft Beauty Salon, Guru Teg Bahadur Rd, Boro Bazar, Dhubri, Assam 783301",
+      open_time: "09:00:00", close_time: "21:00:00", closed_days: [],
+      slot_minutes: 30, days_ahead: 14, gents_chairs: 1, ladies_chairs: 1,
+      offer_on: true,
+      offer_text: "Men's offer: Hair cut ₹150, Beard trim ₹80–100\nFacial ₹500, De-tan ₹500, Face clean-up ₹300\nHead massage ₹200, Body massage ₹350 (15 min)\nLadies and kids welcome. Book your chair online",
+      offer_condition: "Share this offer with at least 20 people on Facebook, Instagram or WhatsApp."
+    },
+    services: [
+      ["men", "Hair cut", 150], ["men", "Beard trim", 80, 100], ["men", "Clean shave", 60],
+      ["men", "Hair colour", 300, 500], ["men", "Hair spa", 400], ["men", "Face clean-up", 300],
+      ["men", "Facial", 500], ["men", "De-tan", 500], ["men", "Head massage", 200, null, "15 min"],
+      ["men", "Body massage", 350, null, "15 min"],
+      ["women", "Hair cut", 200, 400], ["women", "Hair wash and blow-dry", 250], ["women", "Hair spa", 600],
+      ["women", "Hair colour", 1200, 2500], ["women", "Hair smoothening", 3000, 5000],
+      ["women", "Eyebrow threading", 40], ["women", "Upper lip threading", 20], ["women", "Full arms waxing", 250],
+      ["women", "Face clean-up", 350], ["women", "Facial", 600, 1200], ["women", "De-tan", 500],
+      ["women", "Manicure", 400], ["women", "Pedicure", 500], ["women", "Party makeup", 1500, null, "", true],
+      ["women", "Bridal makeup", 5000, null, "", true],
+      ["kids", "Boys hair cut", 100], ["kids", "Girls hair cut", 150], ["kids", "Baby's first haircut", 150],
+      ["kids", "Hair wash", 80], ["kids", "Braiding and styling", 100]
+    ]
+  }
 };

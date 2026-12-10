@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin | The Loft Family Salon</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7A0B12">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <div class="login" id="login" hidden>
+    <form class="login__card" id="loginForm" novalidate>
+      <svg class="login__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M33.5 11.5A16 16 0 1 0 35 25" fill="none" stroke="#E3A92B" stroke-width="3.5" stroke-linecap="round"/><path d="M15.5 11v17h10.5" fill="none" stroke="#B5121B" stroke-width="4"/></svg>
+      <h1 class="login__title">Staff login</h1>
+      <p class="login__sub">The Loft Family Salon</p>
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input class="input" id="lEmail" type="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span class="field__label">Password</span>
+        <span class="pw">
+          <input class="input" id="lPass" type="password" autocomplete="current-password" required>
+          <button class="pw__toggle" type="button" id="lShow" aria-label="Show password">Show</button>
+        </span>
+      </label>
+      <p class="msg msg--error" id="lError" role="alert" hidden></p>
+      <button class="btn btn--crimson btn--block" type="submit" id="lSubmit">Sign in</button>
+      <a class="login__back" href="./">Back to the website</a>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <header class="ahead">
+      <div class="ahead__inner">
+        <a class="ahead__brand" href="./" title="Open the website">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33.5 11.5A16 16 0 1 0 35 25" fill="none" stroke="#E3A92B" stroke-width="3.5" stroke-linecap="round"/><path d="M15.5 11v17h10.5" fill="none" stroke="#fff" stroke-width="4"/></svg>
+          <span>The Loft <small>Admin</small></span>
+        </a>
+        <nav class="anav" id="anav" aria-label="Admin sections">
+          <button class="anav__btn" type="button" data-tab="bookings" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Bookings</span><b class="badge" id="navBadge" hidden></b>
+          </button>
+          <button class="anav__btn" type="button" data-tab="services">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Services</span>
+          </button>
+          <button class="anav__btn" type="button" data-tab="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Settings</span>
+          </button>
+          <button class="anav__btn" type="button" data-tab="account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Account</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="amain">
+      <!-- Bookings -->
+      <section class="panel" id="tab-bookings">
+        <div class="panel__head">
+          <h1 class="panel__title">Bookings</h1>
+          <button class="btn btn--crimson btn--sm" type="button" id="btnAddBooking">Add booking</button>
+        </div>
+        <div class="seg" id="bkFilter" role="tablist" aria-label="Show bookings">
+          <button class="seg__btn" type="button" data-f="new" aria-selected="true">New <b id="cntNew"></b></button>
+          <button class="seg__btn" type="button" data-f="upcoming" aria-selected="false">Confirmed <b id="cntUp"></b></button>
+          <button class="seg__btn" type="button" data-f="past" aria-selected="false">Past</button>
+        </div>
+        <div id="bkList" class="bklist" aria-live="polite"></div>
+      </section>
+
+      <!-- Services -->
+      <section class="panel" id="tab-services" hidden>
+        <div class="panel__head">
+          <h1 class="panel__title">Services</h1>
+          <button class="btn btn--crimson btn--sm" type="button" id="btnAddService">Add service</button>
+        </div>
+        <div class="seg" id="svcFilter" role="tablist" aria-label="Category">
+          <button class="seg__btn" type="button" data-c="men" aria-selected="true">Men</button>
+          <button class="seg__btn" type="button" data-c="women" aria-selected="false">Women</button>
+          <button class="seg__btn" type="button" data-c="kids" aria-selected="false">Kids</button>
+        </div>
+        <p class="hint">Hidden services stay saved but don't show on the website. Use the arrows to change the order.</p>
+        <ul class="svclist" id="svcList"></ul>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel" id="tab-settings" hidden>
+        <div class="panel__head"><h1 class="panel__title">Settings</h1></div>
+        <form id="setForm" class="setform" novalidate>
+          <div class="card">
+            <h2 class="card__title">Contact</h2>
+            <label class="field"><span class="field__label">WhatsApp number</span>
+              <input class="input" name="whatsapp" type="tel" inputmode="numeric" placeholder="10-digit number, e.g. 9876543210">
+              <span class="field__help">Customers' booking messages and chats go to this number.</span></label>
+            <label class="field"><span class="field__label">Phone number for calls</span>
+              <input class="input" name="phone" type="tel" inputmode="numeric" placeholder="Leave empty to use the WhatsApp number"></label>
+            <label class="field"><span class="field__label">Address</span>
+              <textarea class="input" name="address" rows="2" maxlength="200"></textarea></label>
+            <label class="field"><span class="field__label">Google Maps link</span>
+              <input class="input" name="map_link" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+            <label class="field"><span class="field__label">Name to show on the map</span>
+              <input class="input" name="map_query" maxlength="200">
+              <span class="field__help">What you'd type into Google Maps to find the salon.</span></label>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Opening hours and booking</h2>
+            <div class="row2">
+              <label class="field"><span class="field__label">Opens at</span><input class="input" name="open_time" type="time" required></label>
+              <label class="field"><span class="field__label">Closes at</span><input class="input" name="close_time" type="time" required></label>
+            </div>
+            <fieldset class="field field--set">
+              <legend class="field__label">Weekly closed days</legend>
+              <div class="daychips" id="closedDays"></div>
+            </fieldset>
+            <div class="row2">
+              <label class="field"><span class="field__label">Gap between booking times</span>
+                <select class="input" name="slot_minutes"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></label>
+              <label class="field"><span class="field__label">Customers can book up to</span>
+                <select class="input" name="days_ahead"><option value="3">3 days ahead</option><option value="7">1 week ahead</option><option value="14">2 weeks ahead</option><option value="30">1 month ahead</option></select></label>
+            </div>
+            <div class="row2">
+              <label class="field"><span class="field__label">Gents chairs</span><input class="input" name="gents_chairs" type="number" min="1" max="20" required>
+                <span class="field__help">How many men or boys you can serve at the same time.</span></label>
+              <label class="field"><span class="field__label">Ladies chairs</span><input class="input" name="ladies_chairs" type="number" min="1" max="20" required>
+                <span class="field__help">How many women or girls at the same time.</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Offer banner</h2>
+            <label class="switch">
+              <input type="checkbox" name="offer_on">
+              <span class="switch__ui" aria-hidden="true"></span>
+              <span><b>Show the moving offer banner</b><small>Shows at the top of the website, with the offer section below the prices.</small></span>
+            </label>
+            <label class="field"><span class="field__label">Banner text</span>
+              <textarea class="input" name="offer_text" rows="5" maxlength="600"></textarea>
+              <span class="field__help">One message per line. The lines scroll across the top of the site.</span></label>
+            <label class="field"><span class="field__label">Offer condition</span>
+              <textarea class="input" name="offer_condition" rows="2" maxlength="240"></textarea></label>
+            <div class="preview" aria-hidden="true"><div class="preview__track" id="offerPreview"></div></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Salon name</h2>
+            <label class="field"><span class="field__label">Full name</span><input class="input" name="full_name" maxlength="60" required></label>
+            <label class="field"><span class="field__label">Tagline</span><input class="input" name="tagline" maxlength="80"></label>
+          </div>
+
+          <div class="savebar">
+            <span class="savebar__state" id="setState">All changes saved</span>
+            <button class="btn btn--crimson" type="submit" id="setSave">Save settings</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Account -->
+      <section class="panel" id="tab-account" hidden>
+        <div class="panel__head"><h1 class="panel__title">Account</h1></div>
+        <div class="card">
+          <h2 class="card__title">Signed in as</h2>
+          <p class="acct" id="acctEmail"></p>
+          <div class="btnrow">
+            <a class="btn btn--line" href="./" target="_blank" rel="noopener">Open the website</a>
+            <button class="btn btn--line" type="button" id="btnSignOut">Sign out</button>
+          </div>
+        </div>
+        <form class="card" id="pwForm" novalidate>
+          <h2 class="card__title">Change password</h2>
+          <label class="field"><span class="field__label">New password</span><input class="input" id="pw1" type="password" autocomplete="new-password" minlength="8" required></label>
+          <label class="field"><span class="field__label">Type it again</span><input class="input" id="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+          <p class="msg msg--error" id="pwError" role="alert" hidden></p>
+          <button class="btn btn--crimson" type="submit">Change password</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Service dialog -->
+  <dialog class="dlg" id="dlgService">
+    <form class="dlg__body" id="svcForm" method="dialog" novalidate>
+      <h2 class="dlg__title" id="svcTitle">Add service</h2>
+      <label class="field"><span class="field__label">For</span>
+        <select class="input" name="category"><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
+      <label class="field"><span class="field__label">Service name</span><input class="input" name="name" maxlength="60" required></label>
+      <div class="row2">
+        <label class="field"><span class="field__label">Price (₹)</span><input class="input" name="price_min" type="number" min="0" inputmode="numeric" required></label>
+        <label class="field"><span class="field__label">Up to (₹) <small>optional</small></span><input class="input" name="price_max" type="number" min="0" inputmode="numeric" placeholder="For a range"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="from_price"> Show as a starting price ("from ₹…")</label>
+      <div class="row2">
+        <label class="field"><span class="field__label">Takes about</span>
+          <select class="input" name="duration_min"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label>
+        <label class="field"><span class="field__label">Small note <small>optional</small></span><input class="input" name="note" maxlength="60" placeholder="e.g. 15 min"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="active" checked> Show on the website</label>
+      <p class="msg msg--error" id="svcError" role="alert" hidden></p>
+      <div class="dlg__actions">
+        <button class="btn btn--danger" type="button" id="svcDelete" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button class="btn btn--line" type="button" data-close>Cancel</button>
+        <button class="btn btn--crimson" type="submit" id="svcSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Booking dialog -->
+  <dialog class="dlg" id="dlgBooking">
+    <form class="dlg__body" id="bkForm" method="dialog" novalidate>
+      <h2 class="dlg__title">Add booking</h2>
+      <p class="hint">For phone calls and walk-ins. A confirmed booking shows as booked on the website.</p>
+      <label class="field"><span class="field__label">For</span>
+        <select class="input" name="for_whom"><option value="man">Man (gents chair)</option><option value="woman">Woman (ladies chair)</option><option value="boy">Boy (gents chair)</option><option value="girl">Girl (ladies chair)</option></select></label>
+      <div class="row2">
+        <label class="field"><span class="field__label">Day</span><input class="input" name="booking_date" type="date" required></label>
+        <label class="field"><span class="field__label">Time</span><select class="input" name="slot_time" required></select></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span class="field__label">Customer name</span><input class="input" name="customer_name" maxlength="60" required></label>
+        <label class="field"><span class="field__label">Mobile <small>optional</small></span><input class="input" name="phone" type="tel" inputmode="numeric"></label>
+      </div>
+      <fieldset class="field field--set"><legend class="field__label">Services</legend><div class="pickchips" id="bkSvc"></div></fieldset>
+      <label class="field"><span class="field__label">Note <small>optional</small></span><input class="input" name="note" maxlength="300"></label>
+      <label class="check"><input type="checkbox" name="confirmed" checked> Mark as confirmed</label>
+      <p class="msg msg--error" id="bkError" role="alert" hidden></p>
+      <div class="dlg__actions">
+        <span class="spacer"></span>
+        <button class="btn btn--line" type="button" data-close>Cancel</button>
+        <button class="btn btn--crimson" type="submit">Add booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="lib.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
